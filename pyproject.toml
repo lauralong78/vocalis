@@ -5,5 +5,59 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vocalis"
 version = "0.0.0"
-description = "Neural text-to-speech and vocoder toolkit"
+description = "A modular neural text-to-speech and vocoder toolkit in Python"
+readme = "README.md"
 requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Meng Feo" }]
+keywords = [
+    "text-to-speech",
+    "tts",
+    "vocoder",
+    "speech-synthesis",
+    "griffin-lim",
+    "mel-spectrogram",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.21",
+]
+
+[project.optional-dependencies]
+neural = ["torch>=1.13"]
+yaml = ["PyYAML>=6.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "build>=1.0",
+    "PyYAML>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/lauralong78/vocalis"
+Repository = "https://github.com/lauralong78/vocalis"
+Issues = "https://github.com/lauralong78/vocalis/issues"
+Changelog = "https://github.com/lauralong78/vocalis/blob/main/CHANGELOG.md"
+
+[project.scripts]
+vocalis = "vocalis.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vocalis*"]
+
+[tool.setuptools.package-data]
+vocalis = ["data/*.txt"]
