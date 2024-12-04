@@ -1,0 +1,9 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vocalis"
+version = "0.0.0"
+description = "Neural text-to-speech and vocoder toolkit"
+requires-python = ">=3.9"
