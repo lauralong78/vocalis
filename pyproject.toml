@@ -61,3 +61,27 @@ include = ["vocalis*"]
 
 [tool.setuptools.package-data]
 vocalis = ["data/*.txt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["vocalis", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "C4", "SIM"]
+ignore = [
+    "E741",  # ambiguous variable names (l, I) are common in DSP math
+    "B905",  # zip(..., strict=...) not available on 3.9
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+"examples/*" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["vocalis"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+addopts = "-ra"
