@@ -34,7 +34,7 @@ ABBREVIATIONS = {
 }
 
 _WORD_RE = re.compile(
-    r"\b(" + "|".join(re.escape(a) for a in ABBREVIATIONS) + r")\.?\b",
+    r"\b(" + "|".join(re.escape(a) for a in ABBREVIATIONS) + r")\b\.?",
     flags=re.IGNORECASE,
 )
 
