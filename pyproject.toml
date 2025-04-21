@@ -72,6 +72,8 @@ select = ["E", "F", "I", "W", "UP", "B", "C4", "SIM"]
 ignore = [
     "E741",  # ambiguous variable names (l, I) are common in DSP math
     "B905",  # zip(..., strict=...) not available on 3.9
+    "UP007",  # keep Union[...] for runtime aliases that must work on 3.9
+    "UP045",  # keep Optional[...] for consistency with UP007
 ]
 
 [tool.ruff.lint.per-file-ignores]
