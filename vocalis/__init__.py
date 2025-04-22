@@ -16,9 +16,9 @@ from vocalis.config import AudioConfig
 from vocalis.frontend.g2p import G2P
 from vocalis.frontend.normalizer import TextNormalizer
 from vocalis.frontend.tokenizer import Tokenizer
+from vocalis.version import __version__
 from vocalis.vocoders.base import Vocoder
 from vocalis.vocoders.griffin_lim import GriffinLimVocoder
-from vocalis.version import __version__
 
 __all__ = [
     "__version__",
