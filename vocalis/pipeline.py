@@ -12,6 +12,7 @@ from typing import Callable, Optional
 import numpy as np
 
 from vocalis.config import AudioConfig
+from vocalis.exceptions import ModelError
 from vocalis.frontend.g2p import G2P
 from vocalis.frontend.tokenizer import Tokenizer
 from vocalis.vocoders.base import Vocoder
@@ -42,3 +43,26 @@ class TTSPipeline:
     def text_to_tokens(self, text: str, add_bos: bool = False, add_eos: bool = False) -> list[int]:
         phonemes = self.g2p(text)
         return self.tokenizer.encode(phonemes, add_bos=add_bos, add_eos=add_eos)
+
+    def reconstruct(self, y: np.ndarray) -> np.ndarray:
+        """Analysis-resynthesis: audio -> mel -> audio via the vocoder.
+
+        This is the honest end-to-end path that works today, since it does not
+        depend on a trained acoustic model.
+        """
+        from vocalis.audio.features import mel_spectrogram
+
+        mel = mel_spectrogram(y, self.config)
+        # mel = np.log(mel + 1e-5)  # debug: inspect log-mel range
+        return self.vocoder(mel)
+
+    def synthesize(self, text: str) -> np.ndarray:
+        """Full text-to-speech: requires an acoustic model to be set."""
+        if self.acoustic is None:
+            raise ModelError(
+                "no acoustic model set; pass acoustic=... to synthesize from text, "
+                "or use reconstruct() to resynthesize existing audio"
+            )
+        tokens = self.text_to_tokens(text)
+        mel = self.acoustic(tokens)
+        return self.vocoder(mel)
