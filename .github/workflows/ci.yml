@@ -48,3 +48,21 @@ jobs:
           pip install -e ".[dev]"
       - name: Run tests
         run: pytest --cov=vocalis --cov-report=term-missing --cov-report=xml
+
+  test-neural:
+    # The optional torch extra is exercised in a dedicated job so the core
+    # matrix stays fast; model tests skip automatically when torch is absent.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install (with CPU torch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Run tests including neural models
+        run: pytest -q
