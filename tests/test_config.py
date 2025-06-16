@@ -33,3 +33,15 @@ def test_fmax_must_exceed_fmin():
 def test_to_from_dict_roundtrip():
     c = AudioConfig(n_mels=40, fmax=7600.0)
     assert AudioConfig.from_dict(c.to_dict()) == c
+
+
+def test_save_load_roundtrip(tmp_path):
+    c = AudioConfig(n_mels=64, hop_length=200)
+    path = tmp_path / "audio.json"
+    c.save(path)
+    assert AudioConfig.load(path) == c
+
+
+def test_unknown_key_rejected():
+    with pytest.raises(ConfigError):
+        AudioConfig.from_dict({"sample_rate": 16000, "bogus": 1})
