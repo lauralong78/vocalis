@@ -29,3 +29,16 @@ def test_chirp_reconstruction(chirp):
     y, _ = chirp
     recovered = istft(stft(y), length=len(y))
     assert np.mean(np.abs(y - recovered)) < 1e-4
+
+
+def test_istft_without_length(sine_wave):
+    y, _ = sine_wave
+    recovered = istft(stft(y))
+    assert recovered.ndim == 1
+    assert recovered.size > 0
+
+
+def test_win_length_smaller_than_n_fft(sine_wave):
+    y, _ = sine_wave
+    spec = stft(y, n_fft=1024, win_length=512, hop_length=128)
+    assert spec.shape[0] == 513
