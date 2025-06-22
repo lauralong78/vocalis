@@ -29,3 +29,8 @@ def test_keeps_punctuation_by_default():
 def test_drop_punctuation_when_disabled():
     norm = TextNormalizer(keep_punctuation=False)
     assert "," not in norm("hello, world")
+
+
+def test_fullwidth_unicode_normalized():
+    norm = TextNormalizer()
+    assert norm("ＨＥＬＬＯ") == "hello"
