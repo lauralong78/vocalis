@@ -52,6 +52,9 @@ def mel_filterbank(
     """
     if fmax is None:
         fmax = sample_rate / 2.0
+    # Frequencies above Nyquist are not representable; clamp so the top filters
+    # are not silently empty.
+    fmax = min(fmax, sample_rate / 2.0)
 
     n_freqs = n_fft // 2 + 1
     fft_freqs = np.linspace(0.0, sample_rate / 2.0, n_freqs)
