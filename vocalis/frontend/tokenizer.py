@@ -27,9 +27,7 @@ class Tokenizer:
         if symbols is None:
             symbols = list(SPECIAL_SYMBOLS) + list(ARPABET) + list(PUNCTUATION)
         self.symbols = list(symbols)
-        self._sym2id: dict[str, int] = {}
-        for index, symbol in enumerate(self.symbols):
-            self._sym2id[symbol] = index
+        self._sym2id = {symbol: index for index, symbol in enumerate(self.symbols)}
         self._id2sym = {index: symbol for symbol, index in self._sym2id.items()}
 
     @property
