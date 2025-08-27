@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vocalis"
-version = "0.0.0"
+version = "0.1.0"
 description = "A modular neural text-to-speech and vocoder toolkit in Python"
 readme = "README.md"
 requires-python = ">=3.9"
