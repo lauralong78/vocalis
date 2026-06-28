@@ -11,7 +11,10 @@ from typing import Optional
 
 import numpy as np
 
+from vocalis.audio.mel import mel_filterbank
 from vocalis.audio.stft import istft, stft
+from vocalis.config import AudioConfig
+from vocalis.vocoders.base import Vocoder
 
 _EPS = 1e-8
 
@@ -58,3 +61,46 @@ def griffin_lim(
         spec, hop_length=hop_length, win_length=win_length,
         window=window, center=center, length=length,
     )
+
+
+def mel_to_linear(mel: np.ndarray, mel_basis: np.ndarray) -> np.ndarray:
+    """Approximate a linear spectrogram from a mel-spectrogram.
+
+    Uses the pseudo-inverse of the mel filterbank and clamps to non-negative
+    magnitudes. This is lossy but good enough for Griffin-Lim to work with.
+    """
+    inverse = np.linalg.pinv(mel_basis)
+    return np.maximum(inverse @ mel, 0.0)
+
+
+class GriffinLimVocoder(Vocoder):
+    """A training-free vocoder: mel -> linear magnitude -> Griffin-Lim."""
+
+    def __init__(self, config: Optional[AudioConfig] = None, n_iter: int = 60):
+        self.config = config or AudioConfig()
+        self.n_iter = n_iter
+        self._basis = mel_filterbank(
+            self.config.sample_rate,
+            self.config.n_fft,
+            self.config.n_mels,
+            self.config.fmin,
+            self.config.fmax,
+        )
+        self._inverse = np.linalg.pinv(self._basis)
+
+    @property
+    def sample_rate(self) -> int:
+        return self.config.sample_rate
+
+    def __call__(self, mel: np.ndarray) -> np.ndarray:
+        linear = np.maximum(self._inverse @ mel, 0.0)
+        cfg = self.config
+        return griffin_lim(
+            linear,
+            n_iter=self.n_iter,
+            hop_length=cfg.hop_length,
+            win_length=cfg.win_length,
+            n_fft=cfg.n_fft,
+            window=cfg.window,
+            center=cfg.center,
+        )
