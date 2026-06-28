@@ -10,6 +10,14 @@ from vocalis.audio.mel import mel_filterbank
 from vocalis.audio.stft import stft
 from vocalis.config import AudioConfig
 
+__all__ = [
+    "MelSpectrogram",
+    "mel_spectrogram",
+    "log_mel_spectrogram",
+    "amplitude_to_db",
+    "db_to_amplitude",
+]
+
 
 class MelSpectrogram:
     """Callable that turns a waveform into a (linear) mel-spectrogram."""
