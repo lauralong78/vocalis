@@ -35,6 +35,12 @@ def griffin_lim(
         n_fft = 2 * (magnitude.shape[0] - 1)
     rng = np.random.default_rng(0) if rng is None else rng
 
+    # All-zero magnitude has no phase to recover; return silence directly
+    # instead of dividing by zero when normalizing the estimate.
+    if not np.any(magnitude):
+        n_samples = length if length is not None else hop_length * (magnitude.shape[1] - 1)
+        return np.zeros(max(n_samples, 0))
+
     n_frames = magnitude.shape[1]
     angles = np.exp(2j * np.pi * rng.random(magnitude.shape))
     spec = magnitude * angles
