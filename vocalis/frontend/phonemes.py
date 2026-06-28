@@ -17,13 +17,48 @@ SPECIAL_SYMBOLS: tuple[str, ...] = (PAD, UNK, BOS, EOS)
 
 # Base (stress-less) vowels.
 _BASE_VOWELS: tuple[str, ...] = (
-    "AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER",
-    "EY", "IH", "IY", "OW", "OY", "UH", "UW",
+    "AA",
+    "AE",
+    "AH",
+    "AO",
+    "AW",
+    "AY",
+    "EH",
+    "ER",
+    "EY",
+    "IH",
+    "IY",
+    "OW",
+    "OY",
+    "UH",
+    "UW",
 )
 
 CONSONANTS: tuple[str, ...] = (
-    "B", "CH", "D", "DH", "F", "G", "HH", "JH", "K", "L", "M", "N",
-    "NG", "P", "R", "S", "SH", "T", "TH", "V", "W", "Y", "Z", "ZH",
+    "B",
+    "CH",
+    "D",
+    "DH",
+    "F",
+    "G",
+    "HH",
+    "JH",
+    "K",
+    "L",
+    "M",
+    "N",
+    "NG",
+    "P",
+    "R",
+    "S",
+    "SH",
+    "T",
+    "TH",
+    "V",
+    "W",
+    "Y",
+    "Z",
+    "ZH",
 )
 
 STRESS_MARKS: tuple[str, ...] = ("0", "1", "2")

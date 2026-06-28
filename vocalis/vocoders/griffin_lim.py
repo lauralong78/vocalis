@@ -47,19 +47,33 @@ def griffin_lim(
 
     for _ in range(n_iter):
         inverse = istft(
-            spec, hop_length=hop_length, win_length=win_length,
-            window=window, center=center, length=length,
+            spec,
+            hop_length=hop_length,
+            win_length=win_length,
+            window=window,
+            center=center,
+            length=length,
         )
         estimate = _match_frames(
-            stft(inverse, n_fft=n_fft, hop_length=hop_length,
-                 win_length=win_length, window=window, center=center)
+            stft(
+                inverse,
+                n_fft=n_fft,
+                hop_length=hop_length,
+                win_length=win_length,
+                window=window,
+                center=center,
+            )
         )
         phase = estimate / np.maximum(np.abs(estimate), _EPS)
         spec = magnitude * phase
 
     return istft(
-        spec, hop_length=hop_length, win_length=win_length,
-        window=window, center=center, length=length,
+        spec,
+        hop_length=hop_length,
+        win_length=win_length,
+        window=window,
+        center=center,
+        length=length,
     )
 
 

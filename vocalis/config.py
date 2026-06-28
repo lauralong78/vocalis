@@ -38,9 +38,7 @@ class AudioConfig:
             if getattr(self, name) <= 0:
                 raise ConfigError(f"{name} must be positive, got {getattr(self, name)!r}")
         if self.win_length > self.n_fft:
-            raise ConfigError(
-                f"win_length ({self.win_length}) cannot exceed n_fft ({self.n_fft})"
-            )
+            raise ConfigError(f"win_length ({self.win_length}) cannot exceed n_fft ({self.n_fft})")
         if self.fmin < 0:
             raise ConfigError(f"fmin must be non-negative, got {self.fmin}")
         if self.fmax <= self.fmin:
