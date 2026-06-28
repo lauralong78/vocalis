@@ -15,7 +15,7 @@ if TYPE_CHECKING:  # pragma: no cover
 class NeuralVocoder(Vocoder):
     """Wrap a HiFi-GAN-style generator so it accepts NumPy mel-spectrograms."""
 
-    def __init__(self, generator: "nn.Module", sample_rate: int = 22050, device: str = "cpu"):
+    def __init__(self, generator: nn.Module, sample_rate: int = 22050, device: str = "cpu"):
         self.generator = generator.to(device).eval()
         self._sample_rate = sample_rate
         self.device = device

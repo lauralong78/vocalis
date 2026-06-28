@@ -8,7 +8,7 @@ discriminators, which live outside the scope of this library for now.
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 import torch
 from torch import nn
@@ -39,8 +39,12 @@ class ResBlock(nn.Module):
             [
                 weight_norm(
                     nn.Conv1d(
-                        channels, channels, kernel_size, 1,
-                        dilation=d, padding=get_padding(kernel_size, d),
+                        channels,
+                        channels,
+                        kernel_size,
+                        1,
+                        dilation=d,
+                        padding=get_padding(kernel_size, d),
                     )
                 )
                 for d in dilations
@@ -50,8 +54,12 @@ class ResBlock(nn.Module):
             [
                 weight_norm(
                     nn.Conv1d(
-                        channels, channels, kernel_size, 1,
-                        dilation=1, padding=get_padding(kernel_size, 1),
+                        channels,
+                        channels,
+                        kernel_size,
+                        1,
+                        dilation=1,
+                        padding=get_padding(kernel_size, 1),
                     )
                 )
                 for _ in dilations
@@ -113,10 +121,9 @@ class Generator(nn.Module):
             x = torch.nn.functional.leaky_relu(x, LRELU_SLOPE)
             x = up(x)
             # TODO: revisit MRF averaging vs. summation once we train a model.
-            acc = None
-            for j in range(self.num_kernels):
-                block = self.resblocks[i * self.num_kernels + j]
-                acc = block(x) if acc is None else acc + block(x)
+            acc = self.resblocks[i * self.num_kernels](x)
+            for j in range(1, self.num_kernels):
+                acc = acc + self.resblocks[i * self.num_kernels + j](x)
             x = acc / self.num_kernels
         x = torch.nn.functional.leaky_relu(x, LRELU_SLOPE)
         x = torch.tanh(self.conv_post(x))
