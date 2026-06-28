@@ -35,3 +35,41 @@ def mel_to_hz(mels, htk: bool = False) -> np.ndarray:
     log_region = mels >= _MIN_LOG_MEL
     freqs[log_region] = _MIN_LOG_HZ * np.exp(_LOGSTEP * (mels[log_region] - _MIN_LOG_MEL))
     return freqs
+
+
+def mel_filterbank(
+    sample_rate: int,
+    n_fft: int,
+    n_mels: int = 80,
+    fmin: float = 0.0,
+    fmax: float | None = None,
+    htk: bool = False,
+    norm: str | None = "slaney",
+) -> np.ndarray:
+    """Build a mel filterbank matrix of shape ``(n_mels, n_fft // 2 + 1)``.
+
+    Multiplying this matrix by a magnitude spectrogram yields a mel-spectrogram.
+    """
+    if fmax is None:
+        fmax = sample_rate / 2.0
+
+    n_freqs = n_fft // 2 + 1
+    fft_freqs = np.linspace(0.0, sample_rate / 2.0, n_freqs)
+
+    mel_min = hz_to_mel(fmin, htk)[0]
+    mel_max = hz_to_mel(fmax, htk)[0]
+    mel_points = np.linspace(mel_min, mel_max, n_mels + 2)
+    hz_points = mel_to_hz(mel_points, htk)
+
+    fb = np.zeros((n_mels, n_freqs))
+    fdiff = np.diff(hz_points)
+    ramps = hz_points[:, None] - fft_freqs[None, :]
+    for i in range(n_mels):
+        lower = -ramps[i] / fdiff[i]
+        upper = ramps[i + 2] / fdiff[i + 1]
+        fb[i] = np.maximum(0.0, np.minimum(lower, upper))
+
+    if norm == "slaney":
+        enorm = 2.0 / (hz_points[2 : n_mels + 2] - hz_points[:n_mels])
+        fb *= enorm[:, None]
+    return fb
