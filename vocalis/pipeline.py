@@ -11,6 +11,7 @@ from typing import Callable, Optional
 
 import numpy as np
 
+from vocalis.audio.features import mel_spectrogram
 from vocalis.config import AudioConfig
 from vocalis.exceptions import ModelError
 from vocalis.frontend.g2p import G2P
@@ -50,8 +51,6 @@ class TTSPipeline:
         This is the honest end-to-end path that works today, since it does not
         depend on a trained acoustic model.
         """
-        from vocalis.audio.features import mel_spectrogram
-
         mel = mel_spectrogram(y, self.config)
         # mel = np.log(mel + 1e-5)  # debug: inspect log-mel range
         return self.vocoder(mel)
