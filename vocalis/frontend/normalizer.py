@@ -51,6 +51,8 @@ class TextNormalizer:
         self.keep_punctuation = keep_punctuation
 
     def __call__(self, text: str) -> str:
+        if not text:
+            return ""
         text = unicodedata.normalize("NFKC", text)
         text = _strip_accents(text)
         if self.lowercase:
