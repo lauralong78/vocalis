@@ -2,7 +2,7 @@
 
 Combines a text normalizer, a pronunciation lexicon, and a letter-to-sound
 fallback into a single callable that turns raw text into a flat list of ARPAbet
-phonmemes. Punctuation marks are preserved as their own tokens so downstream
+phonemes. Punctuation marks are preserved as their own tokens so downstream
 stages can model pauses and prosody.
 """
 
